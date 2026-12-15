@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A minha mandala 2027</title>
+<meta name="description" content="Grelha mandala interativa, ao estilo do método Harada: um grande objetivo ao centro, oito áreas de vida e até 64 hábitos. Preenche aqui ou no Excel. A página não guarda nada.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<div><h1 id="title">A minha mandala 2027</h1><div class="sub" id="stats">0 de 64 casas</div></div>
+</header>
+<div class="due" id="due" hidden></div>
+<div class="keep" id="keep"><span id="keepTxt" role="status">Esta página não guarda nada. Para continuares noutro dia, exporta a grelha para Excel.</span><button id="keepBtn" hidden>Exportar para Excel</button></div>
+<div class="tabs" role="group" aria-label="Vista">
+<button id="tGrid" aria-pressed="true">Grelha</button>
+<button id="tList" aria-pressed="false">Lista</button>
+<button id="tMethod" aria-pressed="false">Método</button>
+<button id="tSave" aria-pressed="false">Excel e PDF</button>
+</div>
+
+<section id="vGrid">
+<div class="mandala" id="mandala" aria-label="Grelha mandala"></div>
+<div class="legend"><span><i style="background:var(--hl)"></i>Ativo</span><span><i style="background:var(--hl2)"></i>Planeado</span><span><i style="border:1.5px dashed var(--line)"></i>Ideia</span><span><i style="background:var(--mute)"></i>Em pausa</span><span><i style="background:var(--emp);border-color:transparent"></i>Vazio</span><span><b>A</b> automático</span></div>
+<p class="note">Toca numa área para a abrir e preencher. No telemóvel vês os números; num ecrã largo vês os nomes.</p>
+</section>
+
+<section class="area" id="vArea">
+<div class="abar"><button class="ib" id="back" aria-label="Voltar à grelha">←</button><h2 id="aTitle"></h2><button class="ib" id="prev" aria-label="Área anterior">‹</button><button class="ib" id="next" aria-label="Área seguinte">›</button></div>
+<p class="adesc" id="aDesc" hidden></p>
+<div class="big" id="big"></div>
+<div class="cfoot" id="cfoot" hidden><button class="allbtn" id="seeAll">Ver todos os hábitos</button><p class="note">Toca numa área para a abrir, ou no centro para mudar o objetivo.</p></div>
+<div class="sug" id="sug"><h3>Ideias para esta área</h3><div class="chips" id="chips"></div><p class="note">Toca numa ideia para a juntares a uma casa vazia como "ideia". As marcadas com <b style="color:var(--teal)">A</b> funcionam sozinhas depois de configuradas.</p></div>
+</section>
+
+<section class="list" id="vList">
+<div class="goal"><div><h2 id="lGoal"></h2><p id="lDesc" class="gdesc" hidden></p></div><button id="editGoal">Editar objetivo</button></div>
+<div class="filters" id="filters"></div>
+<div id="groups"></div>
+</section>
+
+<section class="method" id="vMethod">
+<article>
+<h2>De onde vem esta grelha</h2>
+<p>Um grande objetivo ao centro, oito áreas à volta e oito ações em cada área: 64 passos concretos numa só folha. A ideia nasceu no Japão e chegou ao resto do mundo sobretudo através de um jogador de basebol.</p>
+<div class="tl">
+<div><b>Séc. VII</b><span>Mandalas budistas: diagramas que organizam o universo à volta de um centro.</span></div>
+<div><b>1979</b><span>Yasuo Matsumura cria a Mandala Chart, com 81 casas.</span></div>
+<div><b>Anos 80</b><span>O designer Hiroaki Imaizumi divulga a Mandal-Art, uma grelha 3×3 para gerar ideias.</span></div>
+<div><b>Anos 90</b><span>Takashi Harada, professor em Osaka, cria o seu método de desenvolvimento pessoal.</span></div>
+<div><b>2010</b><span>Shohei Ohtani, aos 15–16 anos, preenche a sua grelha no liceu.</span></div>
+</div>
+</article>
+<article>
+<h3>Porquê "mandala"</h3>
+<p>A palavra vem do sânscrito e quer dizer "círculo". No budismo japonês, uma mandala é um diagrama que dispõe as figuras sagradas numa ordem geométrica, como um mapa do universo com um centro. A grelha herda essa ideia: <mark>tudo gira à volta de uma coisa que importa</mark>.</p>
+</article>
+<article>
+<h3>Duas grelhas japonesas</h3>
+<p><b>Mandal-Art</b>, de Hiroaki Imaizumi, designer industrial: uma grelha de 3×3 para organizar ideias, com o tema ao centro e oito ideias à volta. Cada ideia pode tornar-se o centro de uma nova grelha. As fontes não concordam no ano exato de criação.</p>
+<p><b>Mandala Chart</b>, de Yasuo Matsumura, criada em 1979 e marca registada no Japão. Tem duas versões, de 9 e de 81 casas. Para planear a vida, propõe oito grandes áreas: saúde, trabalho, economia, família, sociedade, personalidade, aprendizagem e lazer. São muito parecidas com as que esta página sugere.</p>
+</article>
+<article>
+<h3>O Método Harada</h3>
+<p>Takashi Harada era professor numa escola de Osaka. Com o seu método, levou equipas de alunos com resultados fracos a resultados de topo. Mais tarde passou a ensiná-lo a empresas e escreveu um livro com o americano Norman Bodek, que o divulgou no Ocidente.</p>
+<p>A grelha é apenas uma de cinco ferramentas do método. As outras ajudam a manter o plano vivo no dia a dia:</p>
+<div class="forms">
+<div><span>1</span>Autoavaliação</div>
+<div><span>2</span>Objetivo de longo prazo</div>
+<div><span>3</span>Grelha "Open Window 64", esta página</div>
+<div><span>4</span>Folha de rotinas, como um tracker de hábitos</div>
+<div><span>5</span>Diário, como um check-in semanal</div>
+</div>
+</article>
+<article>
+<h3>A grelha do Ohtani</h3>
+<p>Shohei Ohtani preencheu a grelha no liceu Hanamaki Higashi, na província de Iwate, onde o treinador era Hiroshi Sasaki. O objetivo ao centro era ser escolhido na primeira ronda do draft por oito equipas.</p>
+<p>As oito áreas eram corpo, controlo, potência do lançamento, velocidade de 160 km/h, variedade de lançamentos, mentalidade, carácter e <mark>sorte</mark>. Para a "sorte", escreveu ações como apanhar lixo, arrumar o quarto e respeitar os árbitros. A ideia era que ser boa pessoa também conta para chegar longe.</p>
+</article>
+<article>
+<h3>Como usar</h3>
+<ol class="steps">
+<li>Escreve ao centro um objetivo que te importe mesmo.</li>
+<li>Escolhe as oito áreas que mais o alimentam.</li>
+<li>Em cada área, escreve até oito ações concretas, com frequência ou mínimo.</li>
+<li>Começa com poucas e junta mais à medida que as primeiras ficam automáticas.</li>
+<li>Acompanha num tracker e revê a grelha de vez em quando. Uma casa vazia também é espaço para crescer.</li>
+</ol>
+</article>
+<article>
+<h3>Fontes</h3>
+<ul class="src">
+<li><a href="https://www.kyohaku.go.jp/eng/learn/home/dictio/kaiga/mandara/">Kyoto National Museum: Mandara</a></li>
+<li><a href="https://projects.mcah.columbia.edu/jaanus/record/mandara">JAANUS (Columbia University): mandara</a></li>
+<li><a href="https://www.issoh.co.jp/column/details/9243/">Issoh: マンダラチャートとは (Mandala Chart, Matsumura, 1979; grelha do Ohtani), em japonês</a></li>
+<li><a href="https://it.impress.co.jp/articles/-/7669">Impress IT: Mandal-Art e o designer Hiroaki Imaizumi, em japonês</a></li>
+<li><a href="https://www.barnesandnoble.com/w/the-harada-method-norman-bodek/1144752854">Harada &amp; Bodek: The Harada Method, as cinco ferramentas</a></li>
+<li><a href="https://leanblog.org/2018/09/shohei-ohtani-norm-bodek-and-the-harada-method-in-the-wsj">Lean Blog: Ohtani, Norm Bodek e o Método Harada</a></li>
+<li><a href="https://news.harvard.edu/gazette/story/2024/10/crush-your-goals-the-ohtani-way/">Harvard Gazette: Crush your goals the Ohtani way (2024)</a></li>
+<li><a href="https://nippon.com/en/japan-topics/g01204">Nippon.com: Ohtani e o treinador Sasaki Hiroshi</a></li>
+</ul>
+</article>
+</section>
+
+<section class="save" id="vSave">
+<p id="saveMsg" role="status"></p>
+<article>
+<h3>Guardar em Excel</h3>
+<p>A página esquece tudo quando a fechas. Exporta a grelha para Excel e, para continuares noutro dia ou noutro aparelho, importa esse ficheiro.</p>
+<div class="btns"><button class="pri" id="bExport">Exportar para Excel</button><label for="fileIn">Importar Excel<input type="file" id="fileIn" class="vh" accept=".xlsx,.json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/json"></label><button id="bUndo" hidden>Anular importação</button></div>
+<ul id="impNotes" class="impnotes" hidden></ul>
+<p class="note">Importar substitui a grelha que está aberta. Também aceita cópias .json da versão antiga desta página.</p>
+</article>
+<article>
+<h3>Preencher no Excel</h3>
+<p>Se preferes escrever no computador, descarrega o modelo vazio. Tem as 64 casas e listas para escolher o estado, o tipo e o mês. Depois importas o ficheiro aqui e vês a grelha montada.</p>
+<div class="btns"><button id="bBlank">Descarregar modelo vazio</button></div>
+</article>
+<article>
+<h3>Imprimir ou partilhar</h3>
+<p>O PDF tem a grelha a cores numa página e a lista dos hábitos, com os detalhes, na seguinte. A imagem tem só a grelha.</p>
+<div class="btns"><button id="bPdf">Descarregar PDF</button><button id="bImg">Ver como imagem</button></div>
+</article>
+<article>
+<h3>Privacidade</h3>
+<p>O que escreves fica só no teu browser enquanto a página está aberta. Não há contas, cookies nem estatísticas, e os ficheiros que importas não são enviados para lado nenhum.</p>
+</article>
+</section>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="eTitle">
+<form class="panel" id="form">
+<h2 id="eTitle">Hábito</h2>
+<div id="fHabit">
+<label for="fName">Nome curto (o que aparece na casa)</label>
+<input id="fName" maxlength="40" autocomplete="off">
+<label for="fDetail">Objetivo, mínimo ou frequência</label>
+<textarea id="fDetail" maxlength="240"></textarea>
+<div class="two">
+<div><label for="fKind">Tipo</label><select id="fKind"><option value="habito">Hábito</option><option value="regra">Regra</option><option value="objetivo">Objetivo</option></select></div>
+<div><label for="fStatus">Estado</label><select id="fStatus"><option value="ideia">Ideia</option><option value="planeado">Planeado</option><option value="ativo">Ativo</option><option value="pausa">Em pausa</option></select></div>
+</div>
+<div id="startBox" hidden><label for="fStart">Mês de início</label><select id="fStart"><option value="">Por decidir</option></select><p class="hint">Num hábito planeado, a página lembra-te quando o mês chegar. És tu que o passas a ativo.</p></div>
+<label class="chk"><input type="checkbox" id="fAuto"> Automático (configura-se uma vez)</label>
+</div>
+<div id="fAreaBox" hidden><label for="fArea">Nome</label><input id="fArea" maxlength="40" autocomplete="off"><label for="fAreaDesc">Descrição</label><textarea id="fAreaDesc" maxlength="400" placeholder="O que isto quer dizer para ti?"></textarea><p class="hint">Opcional. Aparece por baixo do nome e no PDF.</p></div>
+<div class="acts"><button type="submit" class="pri">Guardar</button><button type="button" id="cancel">Cancelar</button><button type="button" class="del" id="del">Apagar</button></div>
+</form>
+</div>
+<div class="imgv" id="imgv" role="dialog" aria-modal="true" aria-label="Imagem da grelha">
+<div class="box"><div class="top"><p><b>Para guardar:</b> no telemóvel, mantém o dedo em cima da imagem e escolhe guardar. No computador, clica com o botão direito e escolhe "Guardar imagem".</p><button class="ib" id="imgClose" aria-label="Fechar">✕</button></div><img id="imgOut" alt="A tua grelha mandala"></div>
+</div>
+<p class="note" id="saveNote"></p>
+</div>
+
+<script src="excel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
