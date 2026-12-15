@@ -35,7 +35,18 @@
 <p class="adesc" id="aDesc" hidden></p>
 <div class="big" id="big"></div>
 <div class="cfoot" id="cfoot" hidden><button class="allbtn" id="seeAll">Ver todos os hábitos</button><p class="note">Toca numa área para a abrir, ou no centro para mudar o objetivo.</p></div>
-<div class="sug" id="sug"><h3>Ideias para esta área</h3><div class="chips" id="chips"></div><p class="note">Toca numa ideia para a juntares a uma casa vazia como "ideia". As marcadas com <b style="color:var(--teal)">A</b> funcionam sozinhas depois de configuradas.</p></div>
+<div class="sug" id="sug"><h3 id="sugTitle">Ideias para esta área</h3><p class="note" id="sugHint" hidden>Esta área ainda não tem nome. Toca no centro da grelha acima para lhe dares um: as ideias ficam mais certeiras.</p><div class="chips" id="chips"></div><p class="note">Toca numa ideia para a juntares a uma casa vazia como "ideia". As marcadas com <b style="color:var(--teal)">A</b> funcionam sozinhas depois de configuradas.</p>
+<div class="sugbar"><button id="moreIdeas">Outras ideias</button><button id="aiOpen" aria-expanded="false" aria-controls="aiBox">Pedir ideias à IA</button></div>
+<div class="aibox" id="aiBox" hidden>
+<p><b>1.</b> Copia este pedido e cola-o no Claude, no ChatGPT ou noutra IA que uses.</p>
+<textarea id="aiPrompt" readonly rows="8" aria-label="Pedido para a IA"></textarea>
+<div class="btns"><button class="pri" id="aiCopy">Copiar pedido</button></div>
+<p><b>2.</b> Cola aqui a resposta. As ideias aparecem em cima, marcadas com <span class="iat">IA</span>.</p>
+<textarea id="aiAnswer" rows="5" placeholder="Cola aqui a resposta da IA" aria-label="Resposta da IA"></textarea>
+<div class="btns"><button id="aiUse">Mostrar como ideias</button></div>
+<p class="note" id="aiMsg" role="status"></p>
+<p class="note">A página não fala com nenhuma IA: és tu que copias e colas. A IA que usares vê o pedido, por isso deixa nele só o que te sentes bem em partilhar.</p>
+</div></div>
 </section>
 
 <section class="list" id="vList">
@@ -128,7 +139,7 @@
 </article>
 <article>
 <h3>Privacidade</h3>
-<p>O que escreves fica só no teu browser enquanto a página está aberta. Não há contas, cookies nem estatísticas, e os ficheiros que importas não são enviados para lado nenhum.</p>
+<p>O que escreves fica só no teu browser enquanto a página está aberta. Não há contas, cookies nem estatísticas, e os ficheiros que importas não são enviados para lado nenhum. As ideias são escolhidas aqui na página, e o botão "Pedir ideias à IA" só prepara um texto para copiares: a página não fala com nenhuma IA.</p>
 </article>
 </section>
 
@@ -144,10 +155,11 @@
 <div><label for="fKind">Tipo</label><select id="fKind"><option value="habito">Hábito</option><option value="regra">Regra</option><option value="objetivo">Objetivo</option></select></div>
 <div><label for="fStatus">Estado</label><select id="fStatus"><option value="ideia">Ideia</option><option value="planeado">Planeado</option><option value="ativo">Ativo</option><option value="pausa">Em pausa</option></select></div>
 </div>
-<div id="startBox" hidden><label for="fStart">Mês de início</label><select id="fStart"><option value="">Por decidir</option></select><p class="hint">Num hábito planeado, a página lembra-te quando o mês chegar. És tu que o passas a ativo.</p></div>
+<div id="startBox" hidden><label for="fStart">Data de início</label><input type="date" id="fStart"><p class="hint">Escolhe o dia no calendário, ou deixa em branco se ainda não sabes. Num hábito planeado, a página lembra-te quando o dia chegar. És tu que o passas a ativo.</p></div>
 <label class="chk"><input type="checkbox" id="fAuto"> Automático (configura-se uma vez)</label>
 </div>
-<div id="fAreaBox" hidden><label for="fArea">Nome</label><input id="fArea" maxlength="40" autocomplete="off"><label for="fAreaDesc">Descrição</label><textarea id="fAreaDesc" maxlength="400" placeholder="O que isto quer dizer para ti?"></textarea><p class="hint">Opcional. Aparece por baixo do nome e no PDF.</p></div>
+<div id="fAreaBox" hidden><label for="fArea">Nome</label><input id="fArea" maxlength="40" autocomplete="off">
+<div class="nameideas"><p class="hint" id="nameIdeasTitle">Ideias</p><div class="chips" id="nameIdeas"></div><button type="button" class="linkbtn" id="nameMore">Outras ideias</button></div><label for="fAreaDesc">Descrição</label><textarea id="fAreaDesc" maxlength="400" placeholder="O que isto quer dizer para ti?"></textarea><p class="hint">Opcional. Aparece por baixo do nome e no PDF.</p></div>
 <div class="acts"><button type="submit" class="pri">Guardar</button><button type="button" id="cancel">Cancelar</button><button type="button" class="del" id="del">Apagar</button></div>
 </form>
 </div>
@@ -158,6 +170,7 @@
 </div>
 
 <script src="excel.js"></script>
+<script src="ideias.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

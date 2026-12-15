@@ -77,6 +77,20 @@ h1{font-size:clamp(38px,8vw,52px)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{border:1.5px dashed var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px;text-align:left}
 .chips small{color:var(--teal);font-weight:800;margin-left:4px}
+.chips button.ia{border:1.5px solid var(--teal)}
+.ph{opacity:.55;font-style:italic}
+.namehint{display:block;font-family:"Nunito Sans",sans-serif;font-size:12px;font-weight:700;opacity:.75}
+.nameideas{margin:8px 0 4px}.nameideas .hint{margin:0 0 6px}
+.nameideas .chips button{min-height:38px;padding:6px 12px;font-size:14px}
+.linkbtn{border:0;background:none;color:var(--teal);font-weight:800;padding:8px 0;min-height:40px;text-decoration:underline}
+input[type=date]{min-height:44px}
+.iat{font-size:11px;font-weight:800;color:#fff!important;background:var(--teal);border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}
+.sugbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sugbar button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:800;font-size:15px}
+.sugbar button[aria-expanded=true]{background:var(--hl);color:#1b2a7a;border-color:var(--hl)}
+.aibox{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:14px 16px;margin-top:10px}
+.aibox p{margin:10px 0 6px}.aibox .btns{margin-top:8px}
+.aibox textarea{font-size:14px}
 
 .list{display:none}
 .list.on{display:block}
